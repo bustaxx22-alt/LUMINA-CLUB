@@ -1,1 +1,582 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e8ee">
+
+  <title>LUMINA CLUB | Pink Nails</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #fbf5f7;
+      color: #684653;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 430px;
+      margin: auto;
+    }
+
+    .header {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .logo {
+      font-size: 29px;
+      letter-spacing: 4px;
+      color: #a75f7c;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-top: 7px;
+      color: #bb849a;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #f4dce5, #fceff3);
+      border-radius: 22px;
+      padding: 30px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      margin-bottom: 9px;
+      color: #94546e;
+    }
+
+    .hero p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 30px #8e607015;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      font-size: 13px;
+      color: #987987;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      margin: 15px 0 7px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ead4dd;
+      border-radius: 11px;
+      font-size: 15px;
+      outline: none;
+      background: #fffafd;
+    }
+
+    input:focus {
+      border-color: #c77f9b;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      background: #c77f9b;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+    }
+
+    .secondary {
+      background: #f4e6ec;
+      color: #965c74;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      font-size: 13px;
+      margin-top: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #f7dfe8, #fff3f7);
+      border: 1px solid #efd0dc;
+      border-radius: 20px;
+      padding: 22px;
+      margin-top: 18px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .card-top strong {
+      font-size: 17px;
+      letter-spacing: 2px;
+    }
+
+    .card-top span {
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .customer-name {
+      font-size: 21px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .stamp {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: white;
+      border: 1px solid #eacbd7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      color: #c77f9b;
+    }
+
+    .stamp.active {
+      background: #c77f9b;
+      color: white;
+      border-color: #c77f9b;
+    }
+
+    .progress-bg {
+      height: 9px;
+      background: #edd8e1;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress {
+      height: 100%;
+      background: #bc7390;
+      width: 0%;
+      transition: width .4s;
+    }
+
+    .reward {
+      background: white;
+      border-radius: 13px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .reward strong {
+      display: block;
+      font-size: 18px;
+      margin-top: 7px;
+      color: #a65e7b;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #b28b9c;
+      padding: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header class="header">
+      <div class="logo">LUMINA CLUB</div>
+      <div class="subtitle">BEAUTY · LOYALTY · REWARDS</div>
+    </header>
+
+    <section class="hero">
+      <h1>Tu belleza tiene recompensas</h1>
+      <p>
+        Cada visita cuenta.
+        Acumula sellos y disfruta de beneficios exclusivos.
+      </p>
+    </section>
+
+    <section class="panel" id="registerPanel">
+      <h2>Bienvenida a Pink Nails</h2>
+
+      <p class="description">
+        Regístrate para obtener tu tarjeta de fidelización digital.
+      </p>
+
+      <form id="registerForm">
+        <label for="name">Nombre completo</label>
+        <input
+          id="name"
+          type="text"
+          maxlength="100"
+          placeholder="Tu nombre"
+          autocomplete="name"
+          required
+        >
+
+        <label for="phone">Número de teléfono</label>
+        <input
+          id="phone"
+          type="tel"
+          maxlength="20"
+          placeholder="Tu número de celular"
+          autocomplete="tel"
+          required
+        >
+
+        <label for="email">Correo electrónico (opcional)</label>
+        <input
+          id="email"
+          type="email"
+          maxlength="254"
+          placeholder="correo@ejemplo.com"
+        >
+
+        <button id="registerButton" type="submit">
+          Crear mi tarjeta
+        </button>
+      </form>
+
+      <p class="message" id="registerMessage"></p>
+    </section>
+
+    <section class="panel hidden" id="cardPanel">
+      <h2>Tu tarjeta de fidelización</h2>
+
+      <p class="description" id="salonName"></p>
+
+      <div class="card">
+        <div class="card-top">
+          <strong>LUMINA CLUB</strong>
+          <span>LOYALTY CARD</span>
+        </div>
+
+        <p>CLIENTA</p>
+        <div class="customer-name" id="customerName"></div>
+
+        <p id="stampCount"></p>
+
+        <div class="stamp-grid" id="stampGrid"></div>
+
+        <p id="progressText"></p>
+
+        <div class="progress-bg">
+          <div class="progress" id="progressBar"></div>
+        </div>
+
+        <div class="reward">
+          TU PRÓXIMO PREMIO
+          <strong id="rewardName"></strong>
+          <p id="remainingText"></p>
+        </div>
+      </div>
+
+      <button class="secondary" id="refreshButton">
+        Actualizar mi tarjeta
+      </button>
+
+      <button class="secondary" id="logoutButton">
+        Cerrar tarjeta en este dispositivo
+      </button>
+
+      <p class="message" id="cardMessage"></p>
+    </section>
+
+    <footer>
+      LUMINA CLUB · Tu belleza, tus recompensas.
+    </footer>
+
+  </main>
+
+  <script>
+    // ===================================
+    // CONFIGURACIÓN DE SUPABASE
+    // ===================================
+
+    const SUPABASE_URL = "PEGA_AQUI_TU_PROJECT_URL";
+    const SUPABASE_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
+
+    const SALON_SLUG = "pink-nails";
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const registerPanel =
+      document.getElementById("registerPanel");
+
+    const cardPanel =
+      document.getElementById("cardPanel");
+
+    const registerMessage =
+      document.getElementById("registerMessage");
+
+    const cardMessage =
+      document.getElementById("cardMessage");
+
+    // ===================================
+    // REGISTRO DE CLIENTAS
+    // ===================================
+
+    document.getElementById("registerForm")
+      .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const button =
+          document.getElementById("registerButton");
+
+        const name =
+          document.getElementById("name").value.trim();
+
+        const phone =
+          document.getElementById("phone").value.trim();
+
+        const email =
+          document.getElementById("email").value.trim();
+
+        button.disabled = true;
+        button.textContent = "Creando tarjeta...";
+
+        registerMessage.textContent = "";
+
+        try {
+
+          const { data, error } = await db.rpc(
+            "register_customer",
+            {
+              p_salon_slug: SALON_SLUG,
+              p_full_name: name,
+              p_phone: phone,
+              p_email: email || null
+            }
+          );
+
+          if (error) throw error;
+
+          localStorage.setItem(
+            "lumina_card_token",
+            data
+          );
+
+          await loadCard(data);
+
+        } catch(error) {
+
+          registerMessage.textContent =
+            error.message.includes("Ya existe")
+            ? "Ya existe una tarjeta con ese teléfono. Contacta al salón para recuperar tu tarjeta."
+            : "No se pudo crear tu tarjeta. Verifica tus datos e inténtalo nuevamente.";
+
+        } finally {
+
+          button.disabled = false;
+          button.textContent = "Crear mi tarjeta";
+
+        }
+      });
+
+    // ===================================
+    // CONSULTAR TARJETA
+    // ===================================
+
+    async function loadCard(token) {
+
+      cardMessage.textContent = "Consultando tarjeta...";
+
+      const { data, error } = await db.rpc(
+        "get_customer_card",
+        {
+          p_card_token: token
+        }
+      );
+
+      if (error) {
+        throw error;
+      }
+
+      if (!data || data.length === 0) {
+        throw new Error("Tarjeta no encontrada");
+      }
+
+      const card = data[0];
+
+      registerPanel.classList.add("hidden");
+      cardPanel.classList.remove("hidden");
+
+      document.getElementById("salonName")
+        .textContent = card.salon_name;
+
+      document.getElementById("customerName")
+        .textContent = card.customer_name;
+
+      const total = Number(card.total_stamps);
+
+      const remaining = Number(card.stamps_remaining);
+
+      const grid = document.getElementById("stampGrid");
+
+      grid.innerHTML = "";
+
+      const completed = Math.min(total, 10);
+
+      for (let i = 0; i < 10; i++) {
+
+        const stamp = document.createElement("div");
+
+        stamp.className =
+          i < completed ? "stamp active" : "stamp";
+
+        stamp.textContent = i < completed ? "✓" : "♡";
+
+        grid.appendChild(stamp);
+      }
+
+      const progress = Math.min(
+        (completed / 10) * 100,
+        100
+      );
+
+      document.getElementById("stampCount")
+        .textContent = total + " sellos acumulados";
+
+      document.getElementById("progressText")
+        .textContent = completed + " de 10 visitas";
+
+      document.getElementById("progressBar")
+        .style.width = progress + "%";
+
+      document.getElementById("rewardName")
+        .textContent = card.next_reward || "Consulta nuevos premios";
+
+      document.getElementById("remainingText")
+        .textContent = card.next_reward
+        ? "Te faltan " + remaining + " sellos."
+        : "¡Consulta los premios disponibles!";
+
+      cardMessage.textContent = "";
+
+    }
+
+    // ===================================
+    // ACTUALIZAR TARJETA
+    // ===================================
+
+    document.getElementById("refreshButton")
+      .addEventListener("click", async function() {
+
+        const token = localStorage.getItem(
+          "lumina_card_token"
+        );
+
+        if (!token) return;
+
+        try {
+          await loadCard(token);
+        } catch(error) {
+          cardMessage.textContent =
+            "No se pudo actualizar la tarjeta.";
+        }
+
+      });
+
+    // ===================================
+    // CERRAR TARJETA
+    // ===================================
+
+    document.getElementById("logoutButton")
+      .addEventListener("click", function() {
+
+        localStorage.removeItem("lumina_card_token");
+
+        cardPanel.classList.add("hidden");
+        registerPanel.classList.remove("hidden");
+
+      });
+
+    // ===================================
+    // RECUPERAR TARJETA GUARDADA
+    // ===================================
+
+    async function initialize() {
+
+      const token = localStorage.getItem(
+        "lumina_card_token"
+      );
+
+      if (!token) return;
+
+      try {
+        await loadCard(token);
+      } catch(error) {
+        localStorage.removeItem("lumina_card_token");
+        cardMessage.textContent =
+          "No fue posible recuperar la tarjeta.";
+      }
+
+    }
+
+    initialize();
+
+  </script>
+</body>
+</html>
+
